@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Next Rung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a leave-behind from an engineering keynote, practical and calm
+   IDEA the career ladder from the talk, drawn as an engineering figure; each rung is something to do
+   PICTURE the ladder: struck-through bottom rungs, steel middle, amber new rungs on top
+   COLOUR ink ground, paper text, amber = the human, blue = the machine (same rules as the talk)
+   TYPE Source Serif 4 display + Inter text + JetBrains Mono for prompts
+   LAYOUT laptop: title and stage picker left, ladder right; phone: title, ladder, picker */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0b1220);--panel:light-dark(#ffffff,#111a2e);--ink:light-dark(#0b1220,#f2eee6);--mute:light-dark(#525b6b,#9aa3b2);--line:light-dark(#d9d3c7,#26324a);--amber:light-dark(#a35f00,#ffb547);--amberfill:light-dark(#ffb547,#ffb547);--blue:light-dark(#1f5faf,#7cc4ff);--steel:light-dark(#6b8bb0,#8fb4d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5vw,54px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+p{margin:0 0 12px;max-width:66ch}
+.lede{font-size:18px;color:var(--mute);margin-top:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
+.from{font-size:14px;color:var(--mute);margin-top:22px}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Inter,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.picker{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.picker button{font:500 15px Inter,sans-serif;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+.picker button[aria-pressed=true]{background:var(--amberfill);border-color:var(--amberfill);color:#0b1220}
+.picker button:focus-visible,.copy:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.wk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.wk b{display:block;font:600 14px Inter;color:var(--amber);margin-bottom:6px}
+.wk h3{font:600 17px/1.3 Inter;margin:0 0 6px}
+.wk p{font-size:15px;color:var(--mute);margin:0}
+.planhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.planhead p{color:var(--mute);margin:0}
+.prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pr h3{font:600 16px Inter;margin:0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pr pre{margin:0;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.pr .when{font-size:14px;color:var(--mute)}
+.copy{font:500 13px Inter;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:36px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+tr.ex td{color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:6px 0;border-bottom:1px solid var(--line)}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--amberfill);flex:none}
+.habits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.hb{border-top:2px solid var(--amberfill);padding-top:12px}
+.hb h3{font:600 16px Inter;margin:0 0 4px}
+.hb p{font-size:15px;color:var(--mute);margin:0}
+.circle{background:var(--amberfill);color:#0b1220}
+.circle .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center}
+.circle h2{color:#0b1220}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.st{background:#0b1220;color:#f2eee6;border-radius:10px;padding:18px}
+.st b{font:600 18px Inter;display:block;margin-bottom:4px;color:#ffb547}
+.st p{margin:0;font-size:15px;color:#c9ced6}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.habits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.two,.circle .wrap{grid-template-columns:minmax(0,1fr)}.prompts{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}.hero .fig{order:2}.hero .copytext{order:1}}
+@media(max-width:600px){.weeks,.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}}
+@media(prefers-reduced-motion:no-preference){.rung-new{animation:glow 3s ease-in-out infinite alternate}}
+@keyframes glow{from{opacity:.75}to{opacity:1}}
+</style>
+</head>
+<body>
+
+
+<section class="band"><div class="wrap hero">
+  <div class="copytext">
+    <h1>Your next rung</h1>
+    <p class="lede">The bottom of the engineering career ladder is being automated. The top is growing. This kit turns the talk into a 30-day plan, six prompts you can use tonight, and a checklist for anything AI hands you.</p>
+    <div class="picker" role="group" aria-label="Choose your career stage">
+      <button id="s-student" aria-pressed="true" data-s="student">Student or new grad</button>
+      <button id="s-mid" aria-pressed="false" data-s="mid">Early to mid-career</button>
+      <button id="s-senior" aria-pressed="false" data-s="senior">Senior or lead</button>
+    </div>
+    <p class="from">From &#8220;The New Career Ladder: Building an AI-Native Career Without Losing the Human Edge&#8221;, Mumit Khan, PhD, BECBC AGM, 12 December 2026.</p>
+  </div>
+  <div class="fig" id="ladder" role="img" aria-label="A ladder: the bottom rungs (boilerplate, first drafts, lookups) are struck through, the middle rungs remain, and three new rungs at the top read frame the problem, direct AI agents, verify and own the result."></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="planhead"><h2 id="plan-title">Your next 30 days</h2><p id="plan-sub">One small experiment a week. Keep an override log the whole time.</p></div>
+  <div class="weeks" id="weeks"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Six prompts to steal</h2>
+  <p style="color:var(--mute)">Paste into any capable assistant. Replace the square brackets. Every one of them makes the AI argue with you, not just agree.</p>
+  <div class="prompts" id="prompts"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Keep an override log</h2>
+    <p>Every time you change what the AI gave you, write one line. In a month it is the best evidence you have of your judgment, and the best thing to bring to an interview or a promotion conversation.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Date</th><th>Task</th><th>AI said</th><th>I changed it to</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr class="ex"><td data-l="Date">Dec 3</td><td data-l="Task">Beam check</td><td data-l="AI said">M = 240 kN&#183;m, PASS</td><td data-l="I changed it to">360 kN&#183;m</td><td data-l="Why">Arithmetic slip: 20 &#215; 144 &#247; 8 = 360. Margin fell from 1.7 to 1.1.</td></tr>
+        <tr class="ex"><td data-l="Date">Dec 5</td><td data-l="Task">API retry logic</td><td data-l="AI said">Retry forever</td><td data-l="I changed it to">3 retries, backoff, alert</td><td data-l="Why">Retrying forever hides an outage from on-call.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">The two rows are examples.</p>
+  </div>
+  <div>
+    <h2>Before you sign it</h2>
+    <ul class="checks" id="checks"></ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Five habits</h2>
+  <div class="habits">
+    <div class="hb"><h3>Think first</h3><p>Form your own view before you open the chat. Then use AI to attack it.</p></div>
+    <div class="hb"><h3>Sign it</h3><p>AI drafts. You decide, and you own it. &#8220;The AI did it&#8221; is not a defence.</p></div>
+    <div class="hb"><h3>Verify</h3><p>If you can't explain it without the AI, you don't understand it yet.</p></div>
+    <div class="hb"><h3>Keep a no-AI rep</h3><p>Once a week, do one task unassisted. Like a workout.</p></div>
+    <div class="hb"><h3>Measure impact</h3><p>Lines of code and tokens are what you count when you can't measure impact. Count outcomes.</p></div>
+  </div>
+</div></section>
+
+<section class="band circle"><div class="wrap">
+  <div>
+    <h2>Something I&#8217;d love us to try: the AI Build Circle</h2>
+    <p>AI compresses the learning curve. Only people open doors. So pair them up.</p>
+  </div>
+  <div class="steps">
+    <div class="st"><b>Pair</b><p>A student or new grad with a senior engineer from the community.</p></div>
+    <div class="st"><b>Build</b><p>One real project in 60 days, with AI, and one shared override log.</p></div>
+    <div class="st"><b>Demo</b><p>Show what you built, and what you overrode, at the next BECBC meetup.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Habit 5 paraphrases Kelsey Hightower's re:Invent 2026 talk, &#8220;What AI can't automate&#8221;. Nothing here replaces your professional obligations: if your name goes on it, you are responsible for it, whoever drafted it.</p>
+</div></footer>
+
+<script>
+{
+const PLANS = {
+  student: {t: "Your next 30 days, as a student or new grad", s: "Use AI for depth: go one level under every answer.", w: [
+    ["Make one concept playable", "Pick the hardest idea in a course. Ask AI to build an interactive simulation of it, then try to break it on purpose."],
+    ["Get a harsh tutor", "Use the tutor prompt on one topic. Answer before you look. Keep score for a week."],
+    ["Build something you couldn't alone", "A small real project: a sensor dashboard, a beam calculator, a scraper. Log every override."],
+    ["Turn it into proof", "Put it on GitHub with a README on where AI helped and where you overrode it. Rehearse one interview against a real job posting."]]},
+  mid: {t: "Your next 30 days, early to mid-career", s: "Use AI for altitude: rise from the task to the outcome.", w: [
+    ["Kill one recurring chore", "Find the task that eats two hours a week. Automate or delegate it. Write down the hours saved."],
+    ["Red-team your next design", "Run the red-team prompt before your next review. Walk in with the top three objections answered."],
+    ["Explain the thing nobody understands", "One legacy system, part or process. Have AI map it, check it with whoever owns it, write a one-page explainer."],
+    ["Name the outcome", "Write, in one sentence, the outcome your team actually wants. Pick one number that shows it moving."]]},
+  senior: {t: "Your next 30 days, as a senior or lead", s: "Use AI for range: decide with fields you were never trained in.", w: [
+    ["Widen one decision", "For a live decision, have AI produce five alternatives you hadn't considered. Choose, and write down why."],
+    ["Borrow a field", "Get working fluency in an adjacent field for that decision: a finance model, a regulation, a UX test. Check it with a real expert."],
+    ["Review the log, not the output", "Pair with a junior on one AI-assisted task. Read their override log together. That is where judgment is taught."],
+    ["Swap one metric", "Replace one activity metric (lines, tokens, tickets) with one impact metric for your team."]]}
+};
+const PROMPTS = [
+  ["The harsh tutor", "Learning anything new", "Act as a demanding tutor in [topic]. Explain [concept] three ways: the intuition, the maths, and a real engineering example. Then ask me five questions, one at a time. Do not give the answer until I have tried. Grade me strictly and tell me what I misunderstood."],
+  ["Red-team my design", "Before any design review", "Here is my design: [paste]. Act as a sceptical senior reviewer. List the five most likely ways it fails in production or in the field, ranked by severity, and the evidence you would want to see for each. Do not suggest fixes yet."],
+  ["Explain the legacy thing", "Code, drawings or processes nobody understands", "Here is [code / drawing / process]. Explain what it does, what it depends on, and where it is most fragile. Label every statement certain, likely or guess, so I know what to check with a person."],
+  ["Interview rehearsal", "Job hunting", "Here is a job posting: [paste]. Interview me for it, one question at a time, mixing technical and behavioural questions. After each answer, tell me how a hiring manager in British Columbia would hear it, and what a stronger answer sounds like."],
+  ["Five real alternatives", "Leads making a decision", "We need to decide [decision]. Our current plan is [plan]. Give me five genuinely different alternatives: one cheaper, one slower but safer, one a person from another industry would choose, and two more. For each, give the strongest argument against it."],
+  ["Check this work", "Anything an AI produced for you", "Here is a result from an AI: [paste]. Re-derive it independently. Show units at every step, check the order of magnitude and the boundary conditions, and list anything you could not verify."]
+];
+const CHECKS = ["Units carried through every step", "Order of magnitude makes sense", "Edge and boundary cases tried", "Sources exist and say what is claimed", "Assumptions written down", "One number reproduced by hand", "I can explain it without the AI", "Someone else reviewed it if it is safety-critical", "I would put my name on it"];
+const $ = (q) => document.querySelector(q);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function showPlan(k) {
+  const p = PLANS[k];
+  $("#plan-title").textContent = p.t;
+  $("#plan-sub").textContent = p.s;
+  $("#weeks").innerHTML = p.w.map((w, i) => `<div class="wk"><b>Week ${i + 1}</b><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join("");
+  document.querySelectorAll(".picker button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === k)));
+  try { localStorage.setItem("rung-stage", k); } catch (e) {}
+}
+document.querySelectorAll(".picker button").forEach((b) => b.addEventListener("click", () => showPlan(b.dataset.s)));
+let start = "student";
+try { const v = localStorage.getItem("rung-stage"); if (v && PLANS[v]) start = v; } catch (e) {}
+showPlan(start);
+$("#prompts").innerHTML = PROMPTS.map((p, i) => `<div class="pr"><h3>${esc(p[0])}<button class="copy" id="copy-${i}" data-i="${i}">Copy</button></h3><span class="when">${esc(p[1])}</span><pre>${esc(p[2])}</pre></div>`).join("");
+document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(PROMPTS[b.dataset.i][2]); b.textContent = "Copied"; }
+  catch (e) { b.textContent = "Select and copy"; }
+  setTimeout(() => (b.textContent = "Copy"), 1800);
+}));
+$("#checks").innerHTML = CHECKS.map((c, i) => `<li><label for="ck-${i}"><input type="checkbox" id="ck-${i}"><span>${esc(c)}</span></label></li>`).join("");
+
+const RUNGS = [["Frame the problem","new"],["Direct AI agents","new"],["Verify & own the result","new"],["Taste & accountability","keep"],["Judgment","keep"],["System design","keep"],["Implementation","keep"],["Lookups & docs","gone"],["First drafts","gone"],["Boilerplate","gone"]];
+const fig = $("#ladder");
+const draw = () => {
+  const W = fig.clientWidth, H = fig.clientHeight;
+  const cs = getComputedStyle(document.documentElement);
+  const lw = Math.min(150, W * 0.3), lx = Math.max(10, Math.min(W * 0.12, W - lw - 200));
+  const top = 24, bot = H - 24, gap = (bot - top) / (RUNGS.length - 1);
+  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  s += `<rect x="${lx}" y="${top - 14}" width="3" height="${bot - top + 28}" fill="var(--steel)"/><rect x="${lx + lw}" y="${top - 14}" width="3" height="${bot - top + 28}" fill="var(--steel)"/>`;
+  RUNGS.forEach(([t, k], i) => {
+    const y = top + i * gap;
+    const col = k === "new" ? "var(--amberfill)" : "var(--steel)";
+    const op = k === "gone" ? 0.25 : 1;
+    s += `<rect class="${k === "new" ? "rung-new" : ""}" x="${lx}" y="${y - 2}" width="${lw + 3}" height="4" rx="2" fill="${col}" opacity="${op}"/>`;
+    const tx = lx + lw + 18;
+    const fill = k === "new" ? "var(--amber)" : k === "gone" ? "var(--mute)" : "var(--ink)";
+    s += `<text x="${tx}" y="${y + 5}" fill="${fill}" font-weight="${k === "new" ? 600 : 400}" ${k === "gone" ? 'text-decoration="line-through" opacity=".7"' : ""}>${esc(t)}</text>`;
+  });
+  s += `</svg>`;
+  fig.innerHTML = s;
+};
+const ro = new ResizeObserver(draw); ro.observe(fig);
+}
+</script>
+
+</body>
+</html>
